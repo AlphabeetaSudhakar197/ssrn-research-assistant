@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ssrn-research-assistant
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: APIFY_API_TOKEN
+        sync: false
+      - key: SERPAPI_API_KEY
+        sync: false
+      - key: APIFY_ACTOR_ID
+        value: dadhalfdev~ssrn-scraper
+      - key: APIFY_ACTOR_INPUT_JSON
+        value: "{}"
